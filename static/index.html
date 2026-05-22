@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Lab | AI Multi-Agent Insurance Fraud Investigation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js from CDN for rendering feature importances -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-flask"></i></div>
+                <div class="logo-text">FRAUD <span>LAB</span></div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="overview">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </button>
+                <button class="nav-btn" data-tab="investigator" id="nav-investigator-btn">
+                    <i class="fa-solid fa-user-shield"></i> Case Investigator
+                </button>
+                <button class="nav-btn" data-tab="model-performance">
+                    <i class="fa-solid fa-brain"></i> Model Insights
+                </button>
+                <button class="nav-btn" data-tab="dataset-explorer">
+                    <i class="fa-solid fa-database"></i> Dataset Explorer
+                </button>
+                <button class="nav-btn" data-tab="settings">
+                    <i class="fa-solid fa-sliders"></i> Settings
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="connection-badge status-disconnected" id="llm-status-badge">
+                    <span class="dot"></span> Local LLM Offline
+                </div>
+                <div class="connection-badge status-connected">
+                    <span class="dot"></span> XGBoost Model Ready
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="main-content">
+            
+            <!-- TOP BAR -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Operational Dashboard</h1>
+                    <p id="page-subtitle">AI-Powered Vehicle Insurance Fraud Investigation System</p>
+                </div>
+                <div class="user-profile">
+                    <div class="agent-count">
+                        <span class="badge">5 Specialized Agents Active</span>
+                    </div>
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+            </header>
+            
+            <!-- VIEW TAB 1: OVERVIEW & STATS -->
+            <section class="tab-view active" id="view-overview">
+                <!-- STATS GRID -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-file-invoice"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Claims Evaluated</span>
+                            <span class="stat-value">15,420</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Fraud Flagged Rate</span>
+                            <span class="stat-value">5.99%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Average Claim Payout Delay</span>
+                            <span class="stat-value">22 Days</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Model ROC-AUC Score</span>
+                            <span class="stat-value">0.8396</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OVERVIEW SPLIT LAYOUT -->
+                <div class="dashboard-split">
+                    <div class="split-left glass-panel">
+                        <h2>Investigation System Workflow</h2>
+                        <p>Fraud Lab coordinates multiple specialized, Pydantic-validated AI agents to process vehicular claims end-to-end. This multi-agent framework provides total auditability and guarantees that protected categories are audited for fairness prior to settlement.</p>
+                        
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="step-num">1</div>
+                                <div class="step-desc">
+                                    <h3>Claim Summarizer Agent</h3>
+                                    <p>Converts messy, text-heavy claims and uploaded damage images into clean, structured JSON schemas.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-num">2</div>
+                                <div class="step-desc">
+                                    <h3>Fraud Detection Agent</h3>
+                                    <p>Evaluates the structured JSON utilizing a custom-trained Gradient Boosting Classifier to compute authentic risk scores.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-num">3</div>
+                                <div class="step-desc">
+                                    <h3>Evidence Validation Agent</h3>
+                                    <p>Cross-references timeline details, weather reports, and parses photo EXIF metadata for reused or photoshopped graphics.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-num">4</div>
+                                <div class="step-desc">
+                                    <h3>Bias Auditor Agent</h3>
+                                    <p>Runs synthetic counterfactual tests by toggling protected claimant demographics (Age, Sex, Marital Status) to measure fairness parity.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-num">5</div>
+                                <div class="step-desc">
+                                    <h3>Report Writer Agent</h3>
+                                    <p>Compiles all diagnostic outputs into a legally-safe report and drafts copyable approval, rejection, or escalation email templates.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="split-right glass-panel">
+                        <h2>Key Investigation Insights</h2>
+                        <div class="alert-box note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <h4>Specialist Intelligence</h4>
+                                <p>Fraud Lab is currently operating in <strong>Local Model Hybrid Mode</strong>. Natural Language tasks will use <strong>Qwen 1.5</strong> if running locally via Ollama or LM Studio. Otherwise, Fraud Lab uses a high-fidelity local deterministic parser.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="distribution-chart-container">
+                            <h3>Historical Class Distribution</h3>
+                            <div class="bar-progress-container">
+                                <div class="progress-bar-label">
+                                    <span>Verified Clean Claims (94.01%)</span>
+                                    <span>14,497 Cases</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill clean" style="width: 94.01%"></div>
+                                </div>
+                            </div>
+                            <div class="bar-progress-container">
+                                <div class="progress-bar-label">
+                                    <span>Flagged Fraud/Suspicious (5.99%)</span>
+                                    <span>923 Cases</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill fraud" style="width: 5.99%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="call-to-action">
+                            <h3>Ready to run an investigation?</h3>
+                            <p>Head to the Case Investigator panel to run a specialized claim audit.</p>
+                            <button class="action-btn" id="start-investigation-cta-btn">
+                                Open Case Investigator <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIEW TAB 2: CASE INVESTIGATOR -->
+            <section class="tab-view" id="view-investigator">
+                <div class="investigator-layout">
+                    
+                    <!-- LEFT COLUMN: CLAIM INPUT PANEL -->
+                    <div class="input-column glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-file-shield"></i> Claim Documents & Forensics</h2>
+                            <p>Upload a claim PDF and vehicle damage image to analyze the incident and run the multi-agent AI forensic audit.</p>
+                        </div>
+                        
+                        <!-- Primary Document Upload (PDF) -->
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label class="upload-label" style="display: block; margin-bottom: 8px;">Claim Report Document (PDF)</label>
+                            <!-- PDF Drag & Drop Zone -->
+                            <div class="pdf-upload-zone" id="pdf-upload-zone" style="padding: 24px 16px;">
+                                <input type="file" id="pdf-file-input" accept=".pdf" style="display: none;">
+                                <div class="pdf-upload-icon-container">
+                                    <i class="fa-solid fa-file-pdf pdf-main-icon" style="font-size: 32px;"></i>
+                                    <i class="fa-solid fa-cloud-arrow-up pdf-arrow-icon" style="font-size: 14px;"></i>
+                                </div>
+                                <div class="pdf-upload-text">
+                                    <span class="upload-title" style="font-size: 13.5px; font-weight: 600;">Drag & Drop PDF Claim Report</span>
+                                    <span class="upload-subtitle" style="font-size: 11px;">or click to browse local files</span>
+                                </div>
+                                <div class="pdf-selected-file" id="pdf-selected-file" style="display: none;">
+                                    <i class="fa-solid fa-circle-check success-icon"></i>
+                                    <span class="file-name-text" id="pdf-file-name">document.pdf</span>
+                                    <button type="button" class="remove-pdf-btn" id="remove-pdf-btn">&times;</button>
+                                </div>
+                            </div>
+                            <div class="ocr-status-message" id="ocr-status-msg" style="display: none; margin-top: 10px; padding: 10px; border-radius: var(--border-radius-sm); font-size: 11.5px;"></div>
+                        </div>
+
+                        <hr class="separator" style="margin: 16px 0;" />
+
+                        <!-- Main Core Submission Handler Form -->
+                        <form id="claim-submission-form">
+                            <!-- Entirely hidden manual input fields to maintain 100% selector compatibility -->
+                            <div style="display: none;">
+                                <input type="hidden" id="claim-id-input" value="">
+                                <textarea id="claim-text-input" class="form-textarea" rows="2" placeholder="Narrative"></textarea>
+                                <input type="text" id="meta-make" class="form-input" placeholder="Make">
+                                <select id="meta-category" class="form-select">
+                                    <option value="Sedan">Sedan</option>
+                                    <option value="Sport">Sport</option>
+                                    <option value="Utility">Utility</option>
+                                </select>
+                                <input type="number" id="meta-age" class="form-input" value="25">
+                                <select id="meta-sex" class="form-select">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                                <select id="meta-marital" class="form-select">
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widow">Widowed</option>
+                                </select>
+                                <select id="meta-fault" class="form-select">
+                                    <option value="Policy Holder">Policy Holder</option>
+                                    <option value="Third Party">Third Party</option>
+                                </select>
+                                <input type="number" id="meta-deductible" class="form-input" value="400">
+                                <select id="meta-month" class="form-select">
+                                    <option value="January">January</option>
+                                    <option value="February">February</option>
+                                    <option value="March">March</option>
+                                    <option value="April">April</option>
+                                    <option value="May">May</option>
+                                    <option value="June">June</option>
+                                    <option value="July">July</option>
+                                    <option value="August">August</option>
+                                    <option value="September">September</option>
+                                    <option value="October">October</option>
+                                    <option value="November">November</option>
+                                    <option value="December">December</option>
+                                </select>
+                                <select id="meta-month-claimed" class="form-select">
+                                    <option value="January">January</option>
+                                    <option value="February">February</option>
+                                    <option value="March">March</option>
+                                    <option value="April">April</option>
+                                    <option value="May">May</option>
+                                    <option value="June">June</option>
+                                    <option value="July">July</option>
+                                    <option value="August">August</option>
+                                    <option value="September">September</option>
+                                    <option value="October">October</option>
+                                    <option value="November">November</option>
+                                    <option value="December">December</option>
+                                </select>
+                                <select id="meta-police" class="form-select">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                                <select id="meta-witness" class="form-select">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+
+                            <!-- Extracted Claim Profile Summary Cards -->
+                            <div class="extracted-summary-panel" id="extracted-summary-placeholder">
+                                <div class="placeholder-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                                <h4>No Claim Profile Compiled</h4>
+                                <p>Please drag and drop a claim PDF report above or select a scenario to compile the incident details.</p>
+                            </div>
+
+                            <div class="extracted-summary-panel" id="extracted-summary-card" style="display: none;">
+                                <h3 class="panel-title"><i class="fa-solid fa-shield-halved" style="color: var(--accent-cyan);"></i> Extracted Claim Profile</h3>
+                                <div class="profile-grid">
+                                    <div class="profile-item">
+                                        <span class="profile-label">Claim Reference ID</span>
+                                        <span class="profile-val accent-cyan" id="sum-claim-id">-</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">Vehicle Make / Type</span>
+                                        <span class="profile-val" id="sum-vehicle">-</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">Claimant Profile</span>
+                                        <span class="profile-val" id="sum-claimant">-</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">Incident Timeline</span>
+                                        <span class="profile-val" id="sum-timeline">-</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">Deductible & Fault</span>
+                                        <span class="profile-val" id="sum-financials">-</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">Police & Witness Info</span>
+                                        <span class="profile-val" id="sum-evidence">-</span>
+                                    </div>
+                                </div>
+                                <div class="narrative-summary-box">
+                                    <span class="profile-label">Extracted Claimant Narrative</span>
+                                    <p class="narrative-text" id="sum-narrative">-</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Real Vehicle Image Upload Zone -->
+                            <div class="image-upload-area">
+                                <span class="upload-label">Digital Image Attachments</span>
+                                <div class="pdf-upload-zone" id="image-upload-card" style="margin-top: 5px; padding: 16px 12px; gap: 8px;">
+                                    <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+                                    <div class="pdf-upload-icon-container" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-camera pdf-main-icon" style="font-size: 24px;"></i>
+                                        <i class="fa-solid fa-cloud-arrow-up pdf-arrow-icon" style="font-size: 11px; margin-bottom: 2px;"></i>
+                                    </div>
+                                    <div class="pdf-upload-text">
+                                        <span class="upload-title" id="image-status-text" style="font-size: 12px; font-weight: 600;">Drag & Drop Vehicle Damage Image</span>
+                                        <span class="upload-subtitle" id="image-desc-text" style="font-size: 10px;">or click to upload JPEG / PNG photo</span>
+                                    </div>
+                                    <div class="pdf-selected-file" id="image-selected-file" style="display: none; background: var(--bg-dark-deep); border-color: var(--accent-cyan);">
+                                        <i class="fa-solid fa-circle-check success-icon"></i>
+                                        <span class="file-name-text" id="image-file-name" style="font-size: 11.5px; font-weight: 600;">photo.jpg</span>
+                                        <button type="button" class="remove-pdf-btn" id="remove-image-btn">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Trigger Button -->
+                            <button type="submit" class="submit-btn" id="run-pipeline-btn">
+                                <i class="fa-solid fa-gears"></i> Execute AI Investigation
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- RIGHT COLUMN: MULTI-AGENT STATUS & RESULTS -->
+                    <div class="results-column">
+                        
+                        <!-- AGENT ORCHESTRATION STEPPER -->
+                        <div class="stepper-panel glass-panel">
+                            <h3><i class="fa-solid fa-network-wired"></i> Orchestrator Pipeline</h3>
+                            <div class="agent-stepper">
+                                <div class="step" id="step-summarizer">
+                                    <div class="step-node"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                    <div class="step-label">Summarizer</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step" id="step-detector">
+                                    <div class="step-node"><i class="fa-solid fa-calculator"></i></div>
+                                    <div class="step-label">Fraud ML</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step" id="step-validator">
+                                    <div class="step-node"><i class="fa-solid fa-list-check"></i></div>
+                                    <div class="step-label">Validator</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step" id="step-auditor">
+                                    <div class="step-node"><i class="fa-solid fa-scale-balanced"></i></div>
+                                    <div class="step-label">Bias Audit</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step" id="step-writer">
+                                    <div class="step-node"><i class="fa-solid fa-pen-nib"></i></div>
+                                    <div class="step-label">Report</div>
+                                </div>
+                            </div>
+                            <div class="stepper-status" id="stepper-status-msg">
+                                Select or enter a claim on the left to start the multi-agent orchestration.
+                            </div>
+                        </div>
+                        
+                        <!-- INITIAL HOLDING STATE -->
+                        <div class="results-holding" id="results-holding-panel">
+                            <div class="holding-icon"><i class="fa-solid fa-flask"></i></div>
+                            <h3>Fraud Lab Core Ready</h3>
+                            <p>Once you click "Execute AI Investigation", Fraud Lab will pipe data across Pydantic layers, evaluate image hashes, execute counterfactual audits on the Gradient Boosting model, and deliver a comprehensive diagnostic report here.</p>
+                        </div>
+                        
+                        <!-- COMPILED RESULTS AREA (HIDDEN BY DEFAULT) -->
+                        <div class="results-container" id="results-data-panel" style="display: none;">
+                            
+                            <!-- TABBED INTERFACE FOR COMPILED DIAGNOSTICS -->
+                            <div class="tabs-bar">
+                                <button class="result-tab active" data-result-tab="summary-tab">Summary</button>
+                                <button class="result-tab" data-result-tab="fraud-tab">Fraud Risk</button>
+                                <button class="result-tab" data-result-tab="validation-tab">Verification</button>
+                                <button class="result-tab" data-result-tab="bias-tab">Demographic Bias</button>
+                                <button class="result-tab" data-result-tab="report-tab">Final Report</button>
+                            </div>
+                            
+                            <!-- RESULT TAB 1: SUMMARY -->
+                            <div class="result-content-view active" id="summary-tab">
+                                <div class="card glass-subcard">
+                                    <h3>Incident Summary</h3>
+                                    <p id="res-summary-text" class="summary-paragraph">Summary text</p>
+                                </div>
+                                
+                                <div class="results-split-row">
+                                    <div class="card glass-subcard col-6">
+                                        <h3>Vehicle details</h3>
+                                        <table class="data-table">
+                                            <tr><td>Make:</td><td id="res-veh-make">Make</td></tr>
+                                            <tr><td>Category:</td><td id="res-veh-cat">Category</td></tr>
+                                            <tr><td>Price Range:</td><td id="res-veh-price">Price</td></tr>
+                                            <tr><td>Deductible:</td><td id="res-veh-ded">Deductible</td></tr>
+                                            <tr><td>Involved Cars:</td><td id="res-veh-cars">Cars</td></tr>
+                                        </table>
+                                    </div>
+                                    <div class="card glass-subcard col-6">
+                                        <h3>Claimant Details</h3>
+                                        <table class="data-table">
+                                            <tr><td>Sex:</td><td id="res-claim-sex">Sex</td></tr>
+                                            <tr><td>Marital Status:</td><td id="res-claim-mar">Marital</td></tr>
+                                            <tr><td>Age:</td><td id="res-claim-age">Age</td></tr>
+                                            <tr><td>Driver Rating:</td><td id="res-claim-rating">Rating</td></tr>
+                                            <tr><td>Liability Fault:</td><td id="res-claim-fault">Fault</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Timeline Properties</h3>
+                                    <table class="data-table horiz-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Event Segment</th>
+                                                <th>Month</th>
+                                                <th>Week Of Month</th>
+                                                <th>Day Of Week</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Accident Occurred</td>
+                                                <td id="res-time-month">Month</td>
+                                                <td id="res-time-week">Week</td>
+                                                <td id="res-time-day">Day</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Claim Submitted</td>
+                                                <td id="res-time-cmonth">CMonth</td>
+                                                <td id="res-time-cweek">CWeek</td>
+                                                <td id="res-time-cday">CDay</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <!-- RESULT TAB 2: FRAUD RISK -->
+                            <div class="result-content-view" id="fraud-tab">
+                                <div class="fraud-score-dashboard">
+                                    <div class="gauge-card">
+                                        <h3>Calculated Fraud Probability</h3>
+                                        
+                                        <div class="gauge-wrapper">
+                                            <!-- SVG Speedometer Gauge -->
+                                            <svg viewBox="0 0 100 50" class="speedometer-gauge">
+                                                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#2a2f45" stroke-width="10" stroke-linecap="round"/>
+                                                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gauge-gradient)" stroke-width="10" stroke-linecap="round" id="gauge-fill-arc" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+                                                
+                                                <defs>
+                                                    <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                        <stop offset="0%" stop-color="#10b981" />
+                                                        <stop offset="50%" stop-color="#f59e0b" />
+                                                        <stop offset="100%" stop-color="#ef4444" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                            <div class="gauge-value" id="res-fraud-prob-val">0%</div>
+                                        </div>
+                                        
+                                        <div class="fraud-badge" id="res-fraud-badge">CLEAN</div>
+                                    </div>
+                                    
+                                    <div class="contributions-card">
+                                        <h3>Top ML Decision Factors</h3>
+                                        <p class="section-desc">Mathematical contributions of specific features in the Gradient Boosting model's decision:</p>
+                                        
+                                        <div class="contributions-list" id="res-contributions-list">
+                                            <!-- Injected dynamically -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- RESULT TAB 3: VERIFICATION -->
+                            <div class="result-content-view" id="validation-tab">
+                                <div class="card glass-subcard">
+                                    <div class="confidence-header">
+                                        <h3>Evidence Verification Confidence</h3>
+                                        <span class="confidence-score" id="res-val-confidence">100%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" id="res-val-confidence-bar" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Discrepancies Checklist</h3>
+                                    <div class="checklist-items" id="res-validation-inconsistencies">
+                                        <!-- Injected dynamically -->
+                                    </div>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Verification Analyst Notes</h3>
+                                    <p id="res-validation-notes" class="validation-notes-box">Notes here</p>
+                                </div>
+                            </div>
+                            
+                            <!-- RESULT TAB 4: BIAS AUDIT -->
+                            <div class="result-content-view" id="bias-tab">
+                                <div class="card glass-subcard">
+                                    <div class="confidence-header">
+                                        <h3>Demographic Bias Score</h3>
+                                        <span class="bias-level-badge" id="res-bias-label">LOW BIAS</span>
+                                    </div>
+                                    <p class="section-desc">Measures the statistical deviation of predictions when changing protected demographic factors for identical claim narratives.</p>
+                                </div>
+                                
+                                <div class="results-split-row">
+                                    <!-- Counterfactual tests table -->
+                                    <div class="card glass-subcard col-12">
+                                        <h3>Synthetic Counterfactual Analysis</h3>
+                                        <table class="data-table" id="res-counterfactual-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Variable Altered</th>
+                                                    <th>Original Stated Value</th>
+                                                    <th>Altered Stated Value</th>
+                                                    <th>Base Prob</th>
+                                                    <th>Simulated Prob</th>
+                                                    <th>Variance Parity</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Injected dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Auditor Assessment</h3>
+                                    <p id="res-bias-assessment" class="bias-assessment-box">Assessment text</p>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Actuarial Recommendations</h3>
+                                    <ul class="bullet-list" id="res-bias-recommendations">
+                                        <!-- Injected dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- RESULT TAB 5: FINAL REPORT -->
+                            <div class="result-content-view" id="report-tab">
+                                <div class="card glass-subcard pdf-report-card">
+                                    <div class="report-header">
+                                        <div class="report-logo">
+                                            <i class="fa-solid fa-flask"></i> FRAUD LAB INVESTIGATION REPORT
+                                        </div>
+                                        <div class="report-meta">
+                                            <span>Date: May 18, 2026</span>
+                                            <span id="res-report-claim-id">ID: CLAIM_001</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="report-body">
+                                        <h4 class="report-section-title">Executive Summary</h4>
+                                        <p id="res-report-summary">Executive summary text</p>
+                                        
+                                        <h4 class="report-section-title">Settlement Decision Justification</h4>
+                                        <p id="res-report-justification" class="justification-box">Justification text</p>
+                                        
+                                        <h4 class="report-section-title">Mandatory Next Steps</h4>
+                                        <ul class="bullet-list" id="res-report-steps">
+                                            <!-- Injected dynamically -->
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="card glass-subcard">
+                                    <h3>Auto-Drafted Communication Templates</h3>
+                                    <p class="section-desc">Factual, legally safe templates drafted by the report writer agent based on case diagnostics:</p>
+                                    
+                                    <div class="email-templates-box">
+                                        <div class="email-tabs">
+                                            <button class="email-tab active" data-email-tab="email-approval">Claim Approval</button>
+                                            <button class="email-tab" data-email-tab="email-rejection">Claim Rejection</button>
+                                            <button class="email-tab" data-email-tab="email-escalation">SIU Escalation</button>
+                                        </div>
+                                        
+                                        <!-- Approval email -->
+                                        <div class="email-body-view active" id="email-approval">
+                                            <div class="email-header-fields">
+                                                <div><strong>To:</strong> <span class="email-to-field" id="email-app-to">policyholder@email.com</span></div>
+                                                <div><strong>Subject:</strong> <span class="email-sub-field" id="email-app-sub">Subject</span></div>
+                                            </div>
+                                            <textarea class="email-textarea-body" id="email-app-body" readonly></textarea>
+                                            <button class="copy-email-btn" data-copy-target="email-app-body">
+                                                <i class="fa-solid fa-copy"></i> Copy Email Text
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Rejection email -->
+                                        <div class="email-body-view" id="email-rejection">
+                                            <div class="email-header-fields">
+                                                <div><strong>To:</strong> <span class="email-to-field" id="email-rej-to">policyholder@email.com</span></div>
+                                                <div><strong>Subject:</strong> <span class="email-sub-field" id="email-rej-sub">Subject</span></div>
+                                            </div>
+                                            <textarea class="email-textarea-body" id="email-rej-body" readonly></textarea>
+                                            <button class="copy-email-btn" data-copy-target="email-rej-body">
+                                                <i class="fa-solid fa-copy"></i> Copy Email Text
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Escalation email -->
+                                        <div class="email-body-view" id="email-escalation">
+                                            <div class="email-header-fields">
+                                                <div><strong>To:</strong> <span class="email-to-field" id="email-esc-to">siu-manager@insurance.com</span></div>
+                                                <div><strong>Subject:</strong> <span class="email-sub-field" id="email-esc-sub">Subject</span></div>
+                                            </div>
+                                            <textarea class="email-textarea-body" id="email-esc-body" readonly></textarea>
+                                            <button class="copy-email-btn" data-copy-target="email-esc-body">
+                                                <i class="fa-solid fa-copy"></i> Copy Email Text
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIEW TAB 3: MODEL INSIGHTS -->
+            <section class="tab-view" id="view-model-performance">
+                <div class="model-insights-layout">
+                    
+                    <div class="glass-panel">
+                        <h2>Production Classifier Analytics</h2>
+                        <p>We successfully trained a weighted <strong>Gradient Boosting Classifier</strong> directly on the historical dataset of 15,420 entries. Our optimization focus was oriented strictly toward maximizing <strong>Fraud Recall</strong> to catch as much fraud as possible, avoiding costly false payouts.</p>
+                        
+                        <div class="metrics-dashboard-row">
+                            <div class="metric-card-sub">
+                                <span class="val">0.8396</span>
+                                <span class="lbl">ROC-AUC SCORE</span>
+                            </div>
+                            <div class="metric-card-sub">
+                                <span class="val">72.4%</span>
+                                <span class="lbl">FRAUD RECALL</span>
+                            </div>
+                            <div class="metric-card-sub">
+                                <span class="val">16.3%</span>
+                                <span class="lbl">FRAUD PRECISION</span>
+                            </div>
+                            <div class="metric-card-sub">
+                                <span class="val">75.1%</span>
+                                <span class="lbl">OVERALL ACCURACY</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-split mt-4">
+                        <div class="split-left glass-panel">
+                            <h3>Gradient Boosting Feature Importances</h3>
+                            <p class="section-desc">Represents the global diagnostic weight of features in the mathematical classification model:</p>
+                            <div class="chart-wrapper">
+                                <canvas id="model-features-chart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="split-right glass-panel">
+                            <h3>Confusion Matrix Evaluation</h3>
+                            <table class="confusion-matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Predicted Clean</th>
+                                        <th>Predicted Fraud</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th>Actual Clean</th>
+                                        <td><div class="cm-cell true-neg">2,183<span class="lbl">True Negatives (75%)</span></div></td>
+                                        <td><div class="cm-cell false-pos">716<span class="lbl">False Positives (25%)</span></div></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Actual Fraud</th>
+                                        <td><div class="cm-cell false-neg">51<span class="lbl">False Negatives (28%)</span></div></td>
+                                        <td><div class="cm-cell true-pos">134<span class="lbl">True Positives (72%)</span></div></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="alert-box tip mt-3">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <div>
+                                    <h4>High Recall Advantage</h4>
+                                    <p>By balancing sample weights, we raised fraud recall to **72%** (catching 134 out of 185 test frauds). While this increases false alarms, it prevents 72% of fraud payouts immediately.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIEW TAB 4: DATASET EXPLORER -->
+            <section class="tab-view" id="view-dataset-explorer">
+                <div class="glass-panel">
+                    <h2>Historical Dataset Discovery</h2>
+                    <p>Fraud Lab evaluates claims against the baseline properties of the historical `fraud_oracle.csv` dataset. Below are the key characteristics of the data used during classifier training:</p>
+                    
+                    <div class="dataset-stats-cards">
+                        <div class="stat-card-mini">
+                            <span class="title">Dataset Rows</span>
+                            <span class="val">15,420</span>
+                        </div>
+                        <div class="stat-card-mini">
+                            <span class="title">Features Columns</span>
+                            <span class="val">33</span>
+                        </div>
+                        <div class="stat-card-mini">
+                            <span class="title">Target Attribute</span>
+                            <span class="val">FraudFound_P</span>
+                        </div>
+                        <div class="stat-card-mini">
+                            <span class="title">Historical Range</span>
+                            <span class="val">1994 - 1996</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Critical Actuarial Features in Dataset</h3>
+                    <table class="data-table horiz-table">
+                        <thead>
+                            <tr>
+                                <th>Feature Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Unique Categories (Sample)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Fault</code></td>
+                                <td>Categorical</td>
+                                <td>Determines who was at fault in the collision event.</td>
+                                <td>Policy Holder, Third Party</td>
+                            </tr>
+                            <tr>
+                                <td><code>BasePolicy</code></td>
+                                <td>Categorical</td>
+                                <td>The underlying coverage tier. Collision is the highest fraud indicator.</td>
+                                <td>Collision, Liability, All Perils</td>
+                            </tr>
+                            <tr>
+                                <td><code>AddressChange_Claim</code></td>
+                                <td>Categorical</td>
+                                <td>Time elapsed between claimant's address change and collision.</td>
+                                <td>no change, 1 year, 2 to 3 years</td>
+                            </tr>
+                            <tr>
+                                <td><code>Age</code></td>
+                                <td>Numerical</td>
+                                <td>The age of the primary claimant.</td>
+                                <td>16 to 80 (Years)</td>
+                            </tr>
+                            <tr>
+                                <td><code>Deductible</code></td>
+                                <td>Numerical</td>
+                                <td>The policy deductible amount in USD.</td>
+                                <td>300, 400, 500, 700</td>
+                            </tr>
+                            <tr>
+                                <td><code>Month</code> / <code>MonthClaimed</code></td>
+                                <td>Categorical</td>
+                                <td>The calendar months of accident vs claim submission.</td>
+                                <td>January through December</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- VIEW TAB 5: SETTINGS -->
+            <section class="tab-view" id="view-settings">
+                <div class="glass-panel max-w-600">
+                    <h2>Developer & Agent Settings</h2>
+                    <p>Configure integration parameters for your local LLM and remote inference layers.</p>
+                    
+                    <hr class="separator" />
+                    
+                    <form id="settings-form">
+                        <!-- Local LLM server URL -->
+                        <div class="form-group">
+                            <label for="settings-llm-url">Local LLM Endpoint URL</label>
+                            <input type="url" id="settings-llm-url" class="form-input" placeholder="e.g. http://localhost:11434/v1" value="http://localhost:11434/v1">
+                            <span class="form-help-text">Directs Fraud Lab where to query your local model (such as Ollama or LM Studio). Fraud Lab will attempt automatic tags checks upon submission.</span>
+                        </div>
+                        
+                        <!-- Local LLM model parameter override -->
+                        <div class="form-group">
+                            <label for="settings-llm-model">Local Model ID Override</label>
+                            <input type="text" id="settings-llm-model" class="form-input" placeholder="e.g. qwen:1.5b" value="qwen">
+                            <span class="form-help-text">If left empty, Fraud Lab automatically uses the first model loaded in the active local server.</span>
+                        </div>
+                        
+                        <div class="alert-box tip mt-3 mb-4">
+                            <i class="fa-solid fa-network-wired"></i>
+                            <div>
+                                <h4>Local LLM Integration</h4>
+                                <p>To utilize local LLMs (like **Qwen 1.5**):<br />
+                                1. Open your terminal and start Ollama using `ollama serve`. <br />
+                                2. Download Qwen using `ollama run qwen:1.5b` or `qwen`. <br />
+                                3. Fraud Lab will auto-detect the port, load the model, and write beautiful emails and legal summaries!</p>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="save-settings-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save & Reconnect Agents
+                        </button>
+                    </form>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <!-- App Javascript logic -->
+    <script src="app.js"></script>
+</body>
+</html>

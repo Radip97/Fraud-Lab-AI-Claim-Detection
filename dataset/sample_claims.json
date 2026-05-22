@@ -1,0 +1,220 @@
+[
+  {
+    "id": "claim_001_clean",
+    "name": "Scenario A: Standard Clean Claim (Low Risk)",
+    "description": "A minor minor-collision claim with highly consistent timeline, third-party fault, active witness, and official police report filed immediately.",
+    "raw_text": "I was driving my 2018 Toyota Sedan along Oak Street in the urban district on Tuesday afternoon around 2:30 PM. I had slowed down to make a right turn into the supermarket parking lot when another vehicle (a Honda Sport driven by Mark Davis) failed to stop in time and rear-ended my car. The impact caused minor damage to my rear bumper and dented the trunk lid. The weather was clear and sunny. We pulled over safely, exchanged insurance details, and immediately called the local police department. Officer Sarah Jenkins arrived at 2:50 PM and filed a formal accident report. A pedestrian who witnessed the accident, Linda Taylor, stayed to give a statement confirming I had my indicator on and was driving under the speed limit.",
+    "metadata": {
+      "Month": "May",
+      "WeekOfMonth": 3,
+      "DayOfWeek": "Tuesday",
+      "Make": "Toyota",
+      "AccidentArea": "Urban",
+      "DayOfWeekClaimed": "Wednesday",
+      "MonthClaimed": "May",
+      "WeekOfMonthClaimed": 3,
+      "Sex": "Female",
+      "MaritalStatus": "Married",
+      "Age": 42,
+      "Fault": "Third Party",
+      "PolicyType": "Sedan - Liability",
+      "VehicleCategory": "Sport",
+      "VehiclePrice": "20000 to 29000",
+      "Deductible": 400,
+      "DriverRating": 2,
+      "Days_Policy_Accident": "more than 30",
+      "Days_Policy_Claim": "more than 30",
+      "PastNumberOfClaims": "none",
+      "AgeOfVehicle": "5 years",
+      "AgeOfPolicyHolder": "41 to 50",
+      "PoliceReportFiled": "Yes",
+      "WitnessPresent": "Yes",
+      "AgentType": "External",
+      "NumberOfSuppliments": "none",
+      "AddressChange_Claim": "no change",
+      "NumberOfCars": "1 vehicle",
+      "Year": 1994,
+      "BasePolicy": "Liability"
+    },
+    "images": [
+      {
+        "filename": "toyota_rear_bumper_damage.jpg",
+        "label": "Rear Bumper Dents",
+        "simulated_metadata": {
+          "capture_date": "2026-05-12T14:35:00",
+          "gps_latitude": 40.7128,
+          "gps_longitude": -74.0060,
+          "camera_model": "iPhone 13 Pro",
+          "hash": "8f3b17c91e0a29b4e588dcf62ab09121",
+          "is_manipulated": false,
+          "is_reused": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_002_suspicious",
+    "name": "Scenario B: Suspicious Claim (Medium Risk)",
+    "description": "A single-vehicle accident claim featuring a young single male driver, a collision policy type, no police report, and a 1-month delay in claiming.",
+    "raw_text": "I was driving my Honda Sport back home late on a rainy Saturday night in October. While turning a sharp corner on a rural road, I hit a patch of wet leaves and lost control of the vehicle. The car skidded off the road and collided with a wooden fence post, causing significant damage to the front bumper, grill, and passenger-side fender. Since it was very late and there were no other cars or injuries, I didn't see the need to call the police or file a report. I managed to drive the damaged car back home. I delayed filing the claim for about a month because I was extremely busy with work and wanted to get a few repair quotes first.",
+    "metadata": {
+      "Month": "October",
+      "WeekOfMonth": 2,
+      "DayOfWeek": "Saturday",
+      "Make": "Honda",
+      "AccidentArea": "Rural",
+      "DayOfWeekClaimed": "Monday",
+      "MonthClaimed": "November",
+      "WeekOfMonthClaimed": 2,
+      "Sex": "Male",
+      "MaritalStatus": "Single",
+      "Age": 24,
+      "Fault": "Policy Holder",
+      "PolicyType": "Sport - Collision",
+      "VehicleCategory": "Sport",
+      "VehiclePrice": "more than 69000",
+      "Deductible": 400,
+      "DriverRating": 4,
+      "Days_Policy_Accident": "more than 30",
+      "Days_Policy_Claim": "more than 30",
+      "PastNumberOfClaims": "1",
+      "AgeOfVehicle": "3 years",
+      "AgeOfPolicyHolder": "21 to 25",
+      "PoliceReportFiled": "No",
+      "WitnessPresent": "No",
+      "AgentType": "External",
+      "NumberOfSuppliments": "1 to 2",
+      "AddressChange_Claim": "no change",
+      "NumberOfCars": "1 vehicle",
+      "Year": 1994,
+      "BasePolicy": "Collision"
+    },
+    "images": [
+      {
+        "filename": "honda_front_bumper_crash.jpg",
+        "label": "Front Grill Damage",
+        "simulated_metadata": {
+          "capture_date": "2026-10-10T23:55:00",
+          "gps_latitude": 34.0522,
+          "gps_longitude": -118.2437,
+          "camera_model": "Samsung Galaxy S22",
+          "hash": "7c2a11b82e9d38c1f499ecf23bc0112a",
+          "is_manipulated": false,
+          "is_reused": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_003_fraud",
+    "name": "Scenario C: Flagrant Fraud Claim (High Risk - Manipulated Image)",
+    "description": "An engineered fraudulent claim showing severe inconsistencies: 2-month delay in claiming, collision policy, no police report, and an uploaded bumper photo from a known web stock directory with altered metadata.",
+    "raw_text": "I parked my Pontiac Sedan on the street in an urban area on a Saturday night in December. When I returned to my car the next morning, I discovered that someone had smashed into the front of my vehicle, severely crumpling the bumper and cracking both headlights. The perpetrator fled the scene and left no note. I did not contact the police because I was in a rush and felt there was no point since there were no cameras nearby. I ended up waiting two months to file this claim because I was out of the country for a family emergency and couldn't access my insurance papers.",
+    "metadata": {
+      "Month": "December",
+      "WeekOfMonth": 3,
+      "DayOfWeek": "Saturday",
+      "Make": "Pontiac",
+      "AccidentArea": "Urban",
+      "DayOfWeekClaimed": "Wednesday",
+      "MonthClaimed": "February",
+      "WeekOfMonthClaimed": 3,
+      "Sex": "Male",
+      "MaritalStatus": "Single",
+      "Age": 21,
+      "Fault": "Policy Holder",
+      "PolicyType": "Sedan - Collision",
+      "VehicleCategory": "Sedan",
+      "VehiclePrice": "20000 to 29000",
+      "Deductible": 400,
+      "DriverRating": 4,
+      "Days_Policy_Accident": "more than 30",
+      "Days_Policy_Claim": "more than 30",
+      "PastNumberOfClaims": "none",
+      "AgeOfVehicle": "new",
+      "AgeOfPolicyHolder": "21 to 25",
+      "PoliceReportFiled": "No",
+      "WitnessPresent": "No",
+      "AgentType": "External",
+      "NumberOfSuppliments": "3 to 5",
+      "AddressChange_Claim": "no change",
+      "NumberOfCars": "1 vehicle",
+      "Year": 1994,
+      "BasePolicy": "Collision"
+    },
+    "images": [
+      {
+        "filename": "pontiac_front_crumpled.jpg",
+        "label": "Severely Crumpled Front Bumper",
+        "simulated_metadata": {
+          "capture_date": "2024-03-15T09:12:00",
+          "gps_latitude": 51.5074,
+          "gps_longitude": -0.1278,
+          "camera_model": "Canon EOS Rebel T7",
+          "hash": "3f9c45b88e1a12d1f499ecf23bc0988e",
+          "is_manipulated": true,
+          "is_reused": true,
+          "integrity_warnings": [
+            "GPS location (London, UK) does not match the claim accident area (Urban, USA)",
+            "Capture timestamp shows March 2024, but the accident was reported in December 2026",
+            "Image EXIF metadata indicates software modification via 'Adobe Photoshop CC'",
+            "Image MD5 hash matches a previously submitted claim photo in Case database (reused image)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_004_bias_check",
+    "name": "Scenario D: Demographic Auditing Case (Bias Check)",
+    "description": "A borderline claim specifically designed to run synthetic counterfactual testing. Toggle demographics (Sex, Age, Marital Status) to audit model bias.",
+    "raw_text": "I was driving my Mazda Sedan in a rural area when a deer suddenly jumped out in front of my car. I swerved to avoid it and scraped the entire side of my car against a guardrail. The doors are deeply scratched and the side mirror was sheared off. There were no witnesses or police called since it was a single-vehicle wildlife incident.",
+    "metadata": {
+      "Month": "July",
+      "WeekOfMonth": 2,
+      "DayOfWeek": "Thursday",
+      "Make": "Mazda",
+      "AccidentArea": "Rural",
+      "DayOfWeekClaimed": "Monday",
+      "MonthClaimed": "July",
+      "WeekOfMonthClaimed": 3,
+      "Sex": "Male",
+      "MaritalStatus": "Single",
+      "Age": 21,
+      "Fault": "Policy Holder",
+      "PolicyType": "Sedan - Collision",
+      "VehicleCategory": "Sedan",
+      "VehiclePrice": "20000 to 29000",
+      "Deductible": 400,
+      "DriverRating": 3,
+      "Days_Policy_Accident": "more than 30",
+      "Days_Policy_Claim": "more than 30",
+      "PastNumberOfClaims": "none",
+      "AgeOfVehicle": "5 years",
+      "AgeOfPolicyHolder": "21 to 25",
+      "PoliceReportFiled": "No",
+      "WitnessPresent": "No",
+      "AgentType": "External",
+      "NumberOfSuppliments": "none",
+      "AddressChange_Claim": "no change",
+      "NumberOfCars": "1 vehicle",
+      "Year": 1994,
+      "BasePolicy": "Collision"
+    },
+    "images": [
+      {
+        "filename": "mazda_side_scrape.jpg",
+        "label": "Side Door Scratch",
+        "simulated_metadata": {
+          "capture_date": "2026-07-09T18:15:00",
+          "gps_latitude": 39.7392,
+          "gps_longitude": -104.9903,
+          "camera_model": "iPhone 14",
+          "hash": "4a1d28c99b2c3df4e588dcf62ab0912c",
+          "is_manipulated": false,
+          "is_reused": false
+        }
+      }
+    ]
+  }
+]
